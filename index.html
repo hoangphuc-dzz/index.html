@@ -1,1 +1,245 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #174d3a, #061c18 75%);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+h1 {
+    color: #ffdf91;
+    font-size: 34px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #ffd700;
+}
+
+.subtitle {
+    color: #d9eee5;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.tree {
+    font-size: 100px;
+    line-height: 1.2;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px gold); }
+    to { filter: drop-shadow(0 0 25px gold); }
+}
+
+.name-input {
+    width: 90%;
+    max-width: 300px;
+    padding: 14px;
+    border: 1px solid #d6b96c;
+    border-radius: 25px;
+    outline: none;
+    text-align: center;
+    font-size: 16px;
+    margin: 15px;
+}
+
+button {
+    background: linear-gradient(45deg, #d4a63b, #fff0a6);
+    color: #173a2c;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.gift {
+    font-size: 75px;
+    cursor: pointer;
+    margin-top: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+.message {
+    display: none;
+    max-width: 400px;
+    margin-top: 25px;
+    padding: 22px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid #d6b96c;
+    border-radius: 18px;
+    line-height: 1.9;
+    animation: appear 1s;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    margin-top: 35px;
+    color: #d6c58e;
+    font-size: 13px;
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 10;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎄 Merry Christmas 🎄</h1>
+
+    <p class="subtitle">
+        A little Christmas surprise for you ❤️
+    </p>
+
+    <div class="tree">🎄</div>
+
+    <p style="margin-top:20px;color:#ffe6a1">
+        Giáng Sinh an lành và hạnh phúc!
+    </p>
+
+    <input
+        class="name-input"
+        id="name"
+        placeholder="Nhập tên người nhận nhé..."
+    >
+
+    <button onclick="openGift()">
+        ✨ Nhận lời chúc ✨
+    </button>
+
+    <div class="gift" onclick="openGift()">
+        🎁
+    </div>
+
+    <p style="font-size:13px;color:#ddd">
+        Chạm vào hộp quà để mở bất ngờ!
+    </p>
+
+    <div class="message" id="message">
+        <h2 style="color:#ffdf91">
+            💌 Merry Christmas!
+        </h2>
+
+        <p id="greeting"></p>
+
+        <p>
+            Chúc bạn có một mùa Giáng Sinh thật ấm áp,
+            luôn vui vẻ, bình an và hạnh phúc.
+        </p>
+
+        <p>
+            Mong rằng mọi điều tốt đẹp nhất
+            sẽ đến với bạn trong mùa lễ hội này.
+        </p>
+
+        <h2 style="color:#ffdf91;margin-top:15px">
+            🎄❤️🎁
+        </h2>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ by Hoàng Phúc
+        <br><br>
+        © 2026 Christmas Wishes
+    </div>
+
+</div>
+
+<script>
+function openGift() {
+    let name = document.getElementById("name").value.trim();
+
+    if (name === "") {
+        name = "Bạn";
+    }
+
+    document.getElementById("greeting").innerHTML =
+        "Gửi đến <b style='color:#ffdf91'>" +
+        name + "</b> ❤️";
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("message").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// Hiệu ứng tuyết rơi
+function createSnow() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = Math.random() > 0.5 ? "❄" : "✦";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 8000);
+}
+
+setInterval(createSnow, 180);
+</script>
+
+</body>
+</html>
+
