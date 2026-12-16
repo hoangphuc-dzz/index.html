@@ -1,11 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#09271e">
-<title>Christmas Wonderland | Hoàng Phúc</title>
+<meta name="description" content="Christmas Wonderland 2026 - Những lời chúc Giáng Sinh dành riêng cho bạn.">
+<title>Christmas Wonderland 2026 | Hoàng Phúc</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -33,7 +35,7 @@ button:active {transform:scale(.96)}
  radial-gradient(#e8ce91 1px,transparent 1px);
  background-size:83px 83px,127px 127px;
  background-position:0 0,40px 60px;
- opacity:.25;
+ opacity:.25;z-index:0;
 }
 #snow {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10}
 .snow {
@@ -58,7 +60,7 @@ button:active {transform:scale(.96)}
 header {
  text-align:center;padding:25px 12px 18px;
  border-bottom:1px solid #e8c77844;
- position:relative;
+ position:relative;z-index:1;
 }
 .logo {color:var(--gold);letter-spacing:4px;font-size:11px;font-weight:700}
 header h1 {
@@ -123,10 +125,13 @@ input:focus {border-color:var(--gold)}
 .gold-btn {
  background:linear-gradient(120deg,#b78b40,#f5dfa4,#c29b54);
  color:#183728;padding:14px;border-radius:12px;
- font-weight:700;box-shadow:0 5px 20px #0003;
+ font-weight:700;box-shadow:0 5px 20px #0003;border:none;
 }
 .gift-box {margin:27px 0 10px}
-.gift {font-size:75px;display:inline-block;animation:bounce 1.5s infinite;cursor:pointer}
+.gift {
+ font-size:75px;display:inline-block;
+ animation:bounce 1.5s infinite;cursor:pointer;
+}
 @keyframes bounce {
  50% {transform:translateY(-12px) rotate(8deg)}
 }
@@ -145,11 +150,31 @@ input:focus {border-color:var(--gold)}
 #toName {color:#f2c6a8;font-size:13px;margin-bottom:15px}
 #wish {font-size:14px;line-height:2;min-height:80px;color:white}
 #number {color:var(--gold);font-size:10px;margin-top:15px;letter-spacing:2px}
-.buttons {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
-.buttons button {padding:12px 5px;border-radius:10px;font-size:12px;font-weight:700}
-.red-btn {background:linear-gradient(120deg,#772a36,#b34451);color:white}
+.buttons {
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-top:15px;
+}
+.buttons button {
+ padding:12px 5px;border-radius:10px;
+ font-size:12px;font-weight:700;
+}
+.red-btn {background:linear-gradient(120deg,#772a36,#b34451);color:white;border:0}
 .green-btn {background:#174c38;border:1px solid #e8c77866;color:var(--gold)}
-.share-btn {background:#e8c778;color:#163a2a}
+.share-btn {background:#e8c778;color:#163a2a;border:0}
+.music-btn {
+ position:fixed;right:15px;bottom:20px;z-index:30;
+ width:52px;height:52px;border-radius:50%;
+ background:linear-gradient(135deg,#f5dfa4,#b78b40);
+ color:#123e30;border:1px solid #fff3;
+ font-size:21px;box-shadow:0 5px 20px #0006;
+}
+.music-btn.playing {animation:musicGlow 1.5s infinite alternate}
+@keyframes musicGlow {
+ to {box-shadow:0 0 25px #f1d18a}
+}
+.music-note {
+ color:var(--gold);font-size:11px;margin-top:9px;
+}
 .envelope,.support {
  margin-top:30px;padding:23px 17px;
  border:1px solid #e8c77866;border-radius:18px;
@@ -207,14 +232,16 @@ input:focus {border-color:var(--gold)}
  color:var(--gold);font-family:'Playfair Display',serif;margin:12px 0;
 }
 .modal-content p {color:#fff0d4;line-height:1.9;font-size:14px;margin-bottom:20px}
+.modal-content button {width:100%}
 #toast {
- position:fixed;z-index:50;bottom:25px;left:50%;
+ position:fixed;z-index:50;bottom:85px;left:50%;
  transform:translateX(-50%);background:#f1d18a;color:#123e30;
  padding:13px 18px;border-radius:30px;font-size:12px;
  font-weight:700;opacity:0;transition:.3s;white-space:nowrap;
- pointer-events:none;
+ pointer-events:none;max-width:90%;text-align:center;
 }
 #toast.show {opacity:1}
+.hidden {display:none!important}
 @media(max-width:360px) {
  .tree {font-size:95px}
  .time {gap:4px}
@@ -227,6 +254,14 @@ input:focus {border-color:var(--gold)}
 <div class="stars"></div>
 <div id="snow"></div>
 <div class="santa">🎅🛷</div>
+
+<!-- NHẠC NỀN -->
+<audio id="bgMusic" loop preload="auto">
+ <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn"
+ onclick="toggleMusic()" aria-label="Bật hoặc tắt nhạc">🎵</button>
 
 <header>
  <div class="logo">✦ HOANG PHUC NETWORK ✦</div>
@@ -254,10 +289,18 @@ input:focus {border-color:var(--gold)}
  </div>
 
  <h2 class="section-title">💌 Your Christmas Letter</h2>
- <div class="form">
+
+ <div class="form" id="nameForm">
   <input id="receiver" maxlength="40" placeholder="🎁 Tên người nhận">
   <input id="sender" maxlength="40" placeholder="❤️ Tên người gửi">
   <button class="gold-btn" onclick="start()">✨ TẠO LỜI CHÚC RIÊNG</button>
+ </div>
+
+ <div id="sharedInfo" class="hidden">
+  <div class="badge">💌 A SPECIAL CHRISTMAS CARD</div>
+  <p class="intro" style="margin-top:12px">
+   Bạn vừa nhận được một món quà Giáng Sinh đặc biệt!
+  </p>
  </div>
 
  <div class="gift-box">
@@ -277,17 +320,31 @@ input:focus {border-color:var(--gold)}
   <button class="gold-btn" onclick="nextWish()">🎁 Tiếp theo</button>
   <button class="red-btn" onclick="randomWish()">✨ Ngẫu nhiên</button>
   <button class="green-btn" onclick="prevWish()">◀ Trước đó</button>
-  <button class="share-btn" onclick="shareWish()">📲 Chia sẻ</button>
+  <button class="share-btn" onclick="shareText()">📝 Chia sẻ lời chúc</button>
  </div>
 
  <div class="envelope">
   <div class="icon">✉️</div>
   <h3>A Secret Letter</h3>
   <p>Một bức thư nhỏ chứa đựng những điều tốt đẹp dành riêng cho bạn.</p>
-  <button class="gold-btn" onclick="openLetter()">💖 MỞ BỨC THƯ</button>
+  <button class="gold-btn" style="width:100%" onclick="openLetter()">💖 MỞ BỨC THƯ</button>
  </div>
 
- <!-- SUPPORT / QR -->
+ <!-- CHIA SẺ THIỆP RIÊNG -->
+ <section class="envelope" id="shareSection">
+  <div class="icon">🎀</div>
+  <h3>Send A Christmas Gift</h3>
+  <p>
+   Tạo một đường link thiệp riêng để gửi cho bạn bè.
+   Khi mở link, người nhận sẽ thấy tên của mình và lời chúc từ bạn.
+  </p>
+  <button class="gold-btn" style="width:100%" onclick="shareCard()">
+   💌 TẠO LINK THIỆP RIÊNG
+  </button>
+  <p class="music-note">✨ Một món quà nhỏ dành riêng cho người bạn yêu quý.</p>
+ </section>
+
+ <!-- QR SUPPORT -->
  <section class="support">
   <div class="support-icon">🎁</div>
   <h2>Support With Love</h2>
@@ -299,7 +356,8 @@ input:focus {border-color:var(--gold)}
   </p>
 
   <div class="qr-frame">
-   <img src="IMG_6185.jpeg" alt="Mã QR ủng hộ Hoàng Phúc">
+   <img src="IMG_6185.jpeg" alt="Mã QR ủng hộ Hoàng Phúc"
+        onerror="this.alt='Không tìm thấy file ảnh QR'">
   </div>
 
   <div class="support-name">HOÀNG PHÚC</div>
@@ -386,21 +444,88 @@ let from = "Hoàng Phúc";
 
 const $ = id => document.getElementById(id);
 
+/* ĐỌC THÔNG TIN TỪ LINK THIỆP */
+function loadCardFromURL() {
+ const params = new URLSearchParams(window.location.search);
+ const receiver = params.get("to");
+ const sender = params.get("from");
+ const wishIndex = Number(params.get("wish"));
+
+ if (receiver || sender) {
+  person = receiver || "bạn";
+  from = sender || "Hoàng Phúc";
+
+  $("receiver").value = person;
+  $("sender").value = from;
+  $("nameForm").classList.add("hidden");
+  $("sharedInfo").classList.remove("hidden");
+  $("shareSection").classList.add("hidden");
+
+  if (Number.isInteger(wishIndex) &&
+      wishIndex >= 0 && wishIndex < wishes.length) {
+   index = wishIndex;
+  }
+
+  $("signature").textContent = "FROM " + from.toUpperCase();
+  showWish(index);
+ }
+}
+
 function showWish(i) {
  index = (i + wishes.length) % wishes.length;
  $("toName").textContent = "Gửi đến " + person + " ❤️";
  $("wish").textContent = wishes[index];
  $("number").textContent =
- String(index+1).padStart(2,"0") + " / " + wishes.length;
+  String(index+1).padStart(2,"0") + " / " + wishes.length;
 }
 
+/* PHÁT NHẠC */
+let musicStarted = false;
+
+async function playMusic() {
+ const music = $("bgMusic");
+
+ try {
+  await music.play();
+  musicStarted = true;
+  $("musicBtn").textContent = "🔊";
+  $("musicBtn").classList.add("playing");
+ } catch(error) {
+  musicStarted = false;
+  $("musicBtn").textContent = "🎵";
+  toast("Hãy chạm nút nhạc để phát nhé!");
+ }
+}
+
+function toggleMusic() {
+ const music = $("bgMusic");
+
+ if (music.paused) {
+  playMusic();
+ } else {
+  music.pause();
+  $("musicBtn").textContent = "🎵";
+  $("musicBtn").classList.remove("playing");
+  musicStarted = false;
+ }
+}
+
+/* TẠO LỜI CHÚC */
 function start() {
  person = $("receiver").value.trim() || "bạn";
  from = $("sender").value.trim() || "Hoàng Phúc";
+
  $("signature").textContent = "FROM " + from.toUpperCase();
+
  showWish(0);
+ playMusic();
+
  toast("💌 Đã tạo lời chúc cho " + person);
- $("letter").scrollIntoView({behavior:"smooth",block:"center"});
+
+ $("letter").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
 }
 
 function nextWish() {
@@ -413,32 +538,42 @@ function prevWish() {
 
 function randomWish() {
  let next = index;
+
  while(next === index && wishes.length > 1) {
   next = Math.floor(Math.random()*wishes.length);
  }
+
  showWish(next);
 }
 
+/* MỞ QUÀ */
 function openGift() {
+ playMusic();
  randomWish();
- for(let i=0;i<18;i++) {
+
+ for(let i=0;i<25;i++) {
   setTimeout(createHeart,i*45);
  }
+
  $("modalIcon").textContent = "🎁";
  $("modalTitle").textContent = "A Special Gift!";
  $("modalText").textContent =
- "Món quà dành riêng cho " + person +
- "! Chúc bạn một mùa Giáng Sinh thật tuyệt vời. ❤️";
+  "Món quà dành riêng cho " + person +
+  "! Chúc bạn một mùa Giáng Sinh thật tuyệt vời. ❤️";
+
  $("modal").classList.add("show");
 }
 
 function openLetter() {
  $("modalIcon").textContent = "💌";
  $("modalTitle").textContent = "A Letter For You";
+
  $("modalText").textContent =
- "Gửi " + person + ", cảm ơn bạn đã ghé thăm món quà Giáng Sinh này. " +
- "Mong bạn luôn bình an, hạnh phúc và gặp nhiều điều tốt đẹp. " +
- "Thân gửi, " + from + " ❤️";
+  "Gửi " + person +
+  ", cảm ơn bạn đã ghé thăm món quà Giáng Sinh này. " +
+  "Mong bạn luôn bình an, hạnh phúc và gặp nhiều điều tốt đẹp. " +
+  "Thân gửi, " + from + " ❤️";
+
  $("modal").classList.add("show");
 }
 
@@ -450,76 +585,159 @@ function closeOutside(e) {
  if(e.target.id === "modal") closeModal();
 }
 
+/* THÔNG BÁO */
 function toast(message) {
  $("toast").textContent = message;
  $("toast").classList.add("show");
+
  clearTimeout(window.toastTimer);
- window.toastTimer = setTimeout(()=>$("toast").classList.remove("show"),2500);
+
+ window.toastTimer = setTimeout(
+  ()=>$("toast").classList.remove("show"),
+  2800
+ );
 }
 
-async function shareWish() {
- const message = "💌 Christmas Wishes gửi đến " + person +
- "\n\n" + wishes[index] + "\n\nFrom " + from +
- "\n🎄 Merry Christmas 2026!";
+/* TẠO LINK THIỆP CÁ NHÂN */
+function makeCardURL() {
+ const url = new URL(window.location.href);
+
+ url.search = "";
+
+ url.searchParams.set("to",person);
+ url.searchParams.set("from",from);
+ url.searchParams.set("wish",String(index));
+
+ return url.href;
+}
+
+/* CHIA SẺ LINK THIỆP */
+async function shareCard() {
+ person = $("receiver").value.trim() || person;
+ from = $("sender").value.trim() || from;
+
+ const link = makeCardURL();
+
+ const message =
+  "🎄 MERRY CHRISTMAS 2026 🎄\n\n" +
+  "Bạn nhận được một tấm thiệp Giáng Sinh đặc biệt từ " +
+  from + "!\n\n" +
+  "💌 Dành riêng cho: " + person + "\n\n" +
+  "✨ Mở món quà tại đây:\n" + link;
+
  try {
   if(navigator.share) {
-   await navigator.share({title:"Merry Christmas",text:message});
-  } else if(navigator.clipboard) {
-   await navigator.clipboard.writeText(message);
-   toast("Đã sao chép lời chúc ❤️");
+   await navigator.share({
+    title:"Christmas Wonderland 2026",
+    text:message,
+    url:link
+   });
   } else {
-   toast("Trình duyệt không hỗ trợ chia sẻ");
+   await navigator.clipboard.writeText(message);
+   toast("Đã sao chép link thiệp! ❤️");
   }
- } catch(e) {
-  if(e.name !== "AbortError") toast("Không thể chia sẻ lúc này");
+ } catch(error) {
+  if(error.name !== "AbortError") {
+   try {
+    await navigator.clipboard.writeText(message);
+    toast("Đã sao chép link thiệp!");
+   } catch(e) {
+    toast("Không thể chia sẻ. Hãy kiểm tra trình duyệt.");
+   }
+  }
  }
 }
 
+/* CHIA SẺ LỜI CHÚC DẠNG VĂN BẢN */
+async function shareText() {
+ const message =
+  "💌 CHRISTMAS WISHES 2026\n\n" +
+  "Gửi đến " + person + " ❤️\n\n" +
+  wishes[index] +
+  "\n\nFrom: " + from +
+  "\n🎄 Merry Christmas!";
+
+ try {
+  if(navigator.share) {
+   await navigator.share({
+    title:"Christmas Wishes",
+    text:message
+   });
+  } else {
+   await navigator.clipboard.writeText(message);
+   toast("Đã sao chép lời chúc ❤️");
+  }
+ } catch(error) {
+  if(error.name !== "AbortError") {
+   toast("Không thể chia sẻ lúc này");
+  }
+ }
+}
+
+/* TUYẾT RƠI */
 function createSnow() {
  const el = document.createElement("span");
+
  el.className = "snow";
  el.textContent = Math.random() > .5 ? "❄" : "✦";
  el.style.left = Math.random()*100 + "vw";
  el.style.fontSize = (9+Math.random()*15) + "px";
  el.style.opacity = .4+Math.random()*.6;
  el.style.animationDuration = (5+Math.random()*7) + "s";
+
  $("snow").appendChild(el);
+
  setTimeout(()=>el.remove(),12000);
 }
 
+/* HIỆU ỨNG TIM */
 function createHeart() {
  const el = document.createElement("span");
+
  el.className = "snow";
- el.textContent = ["❤️","✨","⭐","💛"][Math.floor(Math.random()*4)];
+ el.textContent = ["❤️","✨","⭐","💛"][
+  Math.floor(Math.random()*4)
+ ];
+
  el.style.left = Math.random()*100 + "vw";
  el.style.fontSize = "19px";
  el.style.animationDuration = "4s";
+
  $("snow").appendChild(el);
+
  setTimeout(()=>el.remove(),5000);
 }
 
+/* ĐẾM NGƯỢC */
 function countdown() {
- const target = new Date("2026-12-25T00:00:00+07:00").getTime();
+ const target =
+  new Date("2026-12-25T00:00:00+07:00").getTime();
+
  let diff = Math.max(0,target-Date.now());
+
  const day = Math.floor(diff/86400000);
  diff %= 86400000;
+
  const hour = Math.floor(diff/3600000);
  diff %= 3600000;
+
  const minute = Math.floor(diff/60000);
  const second = Math.floor((diff%60000)/1000);
+
  $("days").textContent = String(day).padStart(3,"0");
  $("hours").textContent = String(hour).padStart(2,"0");
  $("minutes").textContent = String(minute).padStart(2,"0");
  $("seconds").textContent = String(second).padStart(2,"0");
 }
 
+/* KHỞI ĐỘNG */
 setInterval(createSnow,180);
 setInterval(countdown,1000);
+
 countdown();
 showWish(0);
+loadCardFromURL();
 </script>
+
 </body>
 </html>
-
-
-
