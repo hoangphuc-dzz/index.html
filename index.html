@@ -254,14 +254,42 @@ input:focus {border-color:var(--gold)}
 <div class="stars"></div>
 <div id="snow"></div>
 <div class="santa">🎅🛷</div>
+/* PHÁT NHẠC */
+let musicStarted = false;
 
-<!-- NHẠC NỀN -->
-<audio id="bgMusic" loop preload="auto">
- <source src="./christmas.mp3..m4a" type="audio/mp4">
-</audio>
+async function playMusic() {
+  const music = $("bgMusic");
 
-<button class="music-btn" id="musicBtn"
- onclick="toggleMusic()" aria-label="Bật hoặc tắt nhạc">🎵</button>
+  try {
+    music.volume = 0.8;
+    await music.play();
+
+    musicStarted = true;
+    $("musicBtn").textContent = "🔊";
+    $("musicBtn").classList.add("playing");
+
+  } catch (error) {
+    musicStarted = false;
+    $("musicBtn").textContent = "🎵";
+    $("musicBtn").classList.remove("playing");
+
+    toast("Không phát được nhạc. Kiểm tra file nhạc nhé!");
+    console.error("Music error:", error);
+  }
+}
+
+function toggleMusic() {
+  const music = $("bgMusic");
+
+  if (music.paused) {
+    playMusic();
+  } else {
+    music.pause();
+    musicStarted = false;
+    $("musicBtn").textContent = "🎵";
+    $("musicBtn").classList.remove("playing");
+  }
+}
 
 <header>
  <div class="logo">✦ HOANG PHUC NETWORK ✦</div>
